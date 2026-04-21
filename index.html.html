@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keystone Covenant | Faith-Based Education Philadelphia</title>
+    
+    <!-- Professional Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-navy: #0d2b45;
+            --accent-gold: #7d6333; 
+            --bg-cream: #f9f7f2;
+            --text-dark: #1a1a1a;
+            --focus-blue: #0056b3;
+            --white: #ffffff;
+        }
+
+        /* --- ACCESSIBILITY --- */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: var(--primary-navy);
+            color: white;
+            padding: 10px;
+            z-index: 2000;
+        }
+        .skip-link:focus { top: 0; }
+
+        :focus {
+            outline: 3px solid var(--focus-blue);
+            outline-offset: 4px;
+        }
+
+        /* --- RESET & BASE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Crimson Pro', serif; 
+            background-color: var(--bg-cream); 
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1.125rem;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: var(--primary-navy);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-gold);
+        }
+        h1 { font-size: 2.8rem; font-family: 'Playfair Display', serif; letter-spacing: 1px; }
+        .motto { color: #d1d1d1; font-style: italic; margin-top: 10px; font-size: 1.3rem; }
+
+        nav {
+            background: var(--white);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+        }
+        nav a { 
+            text-decoration: none; 
+            color: var(--primary-navy); 
+            font-weight: bold; 
+            padding: 8px 12px;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        nav a:hover, nav a:focus { border-bottom: 3px solid var(--accent-gold); background: #f0f0f0; }
+
+        /* --- SEARCH & SPA LOGIC --- */
+        .page { display: none; animation: fadeIn 0.4s ease-in; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .search-region { background: #ededed; padding: 2rem; text-align: center; }
+        .search-box { display: inline-flex; width: 100%; max-width: 500px; }
+        #siteSearch { flex-grow: 1; padding: 12px; border: 2px solid var(--primary-navy); border-radius: 4px 0 0 4px; }
+        .search-btn { padding: 12px 20px; background: var(--primary-navy); color: white; border: none; cursor: pointer; border-radius: 0 4px 4px 0; transition: 0.3s; }
+        .search-btn:hover { background: var(--accent-gold); }
+
+        /* --- COMPONENTS --- */
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 20px; }
+        section { background: var(--white); padding: 2.5rem; margin-bottom: 2rem; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary-navy); margin-bottom: 1.5rem; font-size: 2rem; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h3 { color: var(--accent-gold); margin-top: 1rem; font-size: 1.4rem; }
+
+        .wizard-box { background: var(--primary-navy); color: white; padding: 2.5rem; border-radius: 8px; text-align: center; }
+        .wizard-btn { background: var(--accent-gold); color: white; border: none; padding: 12px 24px; cursor: pointer; font-weight: bold; border-radius: 4px; margin: 10px; transition: 0.3s; }
+        .wizard-btn:hover { background: #5a4622; transform: scale(1.05); }
+
+        .advice-card { border-left: 6px solid var(--accent-gold); background: #fafafa; padding: 1.5rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; transition: 0.3s; }
+        .btn-action { display: inline-block; margin-top: 1rem; margin-right: 10px; padding: 10px 20px; background: var(--primary-navy); color: white; text-decoration: none; font-weight: bold; border-radius: 4px; font-size: 0.9rem; transition: 0.3s; }
+        .btn-action:hover { background: var(--accent-gold); transform: translateY(-2px); }
+
+        .pro-tip { background: #fff3cd; border: 1px solid #ffeeba; padding: 1.5rem; margin: 1rem 0; border-radius: 4px; color: #856404; font-weight: bold; }
+
+        footer { text-align: center; padding: 4rem 2rem; background: #eee; margin-top: 3rem; }
+
+        @media (max-width: 800px) { h1 { font-size: 1.8rem; } nav { gap: 5px; } nav a { font-size: 0.8rem; padding: 8px 5px; } }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <h1>KEYSTONE COVENANT</h1>
+        <p class="motto">"Train up a child in the way he should go; even when he is old he will not depart from it." <br>— Proverbs 22:6 ESV</p>
+    </header>
+
+    <nav aria-label="Main Navigation">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('challenges')">Challenges</a>
+        <a onclick="showPage('scholarships')">Scholarships</a>
+        <a onclick="showPage('schoolresources')">School Resources</a>
+        <a onclick="showPage('homeschool')">Homeschooling</a>
+        <a onclick="showPage('private-schools')">Christian & Private Schools</a>
+        <a onclick="showPage('transport-materials')">Transportation and Materials</a>
+    </nav>
+
+    <div class="search-region" role="search">
+        <label for="siteSearch" class="sr-only">Search for resources</label>
+        <div class="search-box">
+            <input type="text" id="siteSearch" placeholder="Search: 'Phil-Mont', 'EITC', 'Classical'...">
+            <button class="search-btn" id="searchBtn" onclick="executeSearch()" aria-label="Search">
+                <i class="fas fa-search" aria-hidden="true"></i> Search
+            </button>
+        </div>
+    </div>
+
+    <main id="main-content" class="container">
+
+        <!-- PAGE: HOME -->
+        <div id="home" class="page active">
+            <section class="wizard-box">
+                <h2>Start Your Journey</h2>
+                <p>We are Impact Architects helping families find a God-honoring education. What is your primary need?</p>
+                <div id="wizard-ui">
+                    <button class="wizard-btn" onclick="runWizard('values')">Biblical Worldview</button>
+                    <button class="wizard-btn" onclick="runWizard('money')">Financial Assistance</button>
+                    <button class="wizard-btn" onclick="runWizard('schools')">Local Private Schools</button>
+                </div>
+                <div id="wizard-result" aria-live="polite" style="margin-top:20px; font-weight:bold; color:#ffd700;"></div>
+            </section>
+            <section>
+                <h2>Our Mission</h2>
+                <p>Keystone Covenant serves as a bridge for families seeking to escape secular agendas and enter educational environments rooted in Truth. We provide the architectural blueprint for your child's academic and spiritual future.</p>
+            </section>
+        </div>
+
+        <!-- PAGE: CHALLENGES -->
+        <div id="challenges" class="page">
+            <section>
+                <h2>The Realities of the Journey</h2>
+                <p>Navigating a faith-based education on a limited budget requires resilience. Below are the primary challenges low-income Christian families face today.</p>
+                
+                <div class="advice-card" style="border-left-color: #c0392b;">
+                    <h3>1. The Financial Threshold</h3>
+                    <p>Even with scholarships, the "hidden costs" of private education—such as uniforms, high-quality curriculum kits, technology fees, and field trips—can strain a tight budget. Choosing between a debt-free life and a private Christian education is a significant spiritual and economic sacrifice.</p>
+                </div>
+
+                <div class="advice-card" style="border-left-color: #c0392b;">
+                    <h3>2. Time & Logistical Constraints</h3>
+                    <p>Many high-quality Christian schools do not have the same transportation infrastructure as district schools. For working parents with rigid schedules, the lack of door-to-door busing or the need to manage homeschool co-op hours creates a massive logistical barrier.</p>
+                </div>
+
+                <div class="advice-card" style="border-left-color: #c0392b;">
+                    <h3>3. The Information & Advocacy Gap</h3>
+                    <p>Unlike the public system, which is "automatic," a faith-based education requires constant advocacy. Families often struggle to navigate the complex legal requirements of PA homeschooling or the annual, paperwork-heavy application cycles for EITC/OSTC tax-credit scholarships.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Strategic Advice</h2>
+                <div class="advice-card">
+                    <h3>Worldview Integration</h3>
+                    <p>Ensure your chosen path uses publishers like <strong>Abeka</strong> or <strong>BJU Press</strong> to maintain academic rigor through a biblical lens.</p>
+                    <a href="https://www.abeka.com" class="btn-action" target="_blank">Abeka</a>
+                    <a href="https://www.bjupresshomeschool.com" class="btn-action" target="_blank">BJU Press</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: SCHOLARSHIPS -->
+        <div id="scholarships" class="page">
+            <section>
+                <h2>Scholarship & Financial Aid Organizations</h2>
+                <div class="pro-tip">
+                    REMINDER: Ask school registrars specifically about EITC and OSTC funding.
+                </div>
+                <div class="advice-card">
+                    <h3>BLOCS</h3>
+                    <p>Business Leadership Organized for Catholic Schools provides need-based scholarships for students to attend high-quality Catholic and private schools throughout the Philadelphia region.</p>
+                    <a href="https://blocs.org" class="btn-action" target="_blank">Visit BLOCS</a>
+                </div>
+                <div class="advice-card">
+                    <h3>The Philadelphia Foundation</h3>
+                    <p>Manages hundreds of individual scholarship funds and grants intended to improve access to education for students across the Greater Philadelphia area.</p>
+                    <a href="https://www.philafound.org/scholarships" class="btn-action" target="_blank">View Fund List</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Bridge Educational Foundation</h3>
+                    <p>A non-profit scholarship organization that partners with businesses to provide EITC and OSTC tuition assistance to low-income families in Pennsylvania.</p>
+                    <a href="https://bridgeedu.org" class="btn-action" target="_blank">Bridge Edu</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Heights Philadelphia</h3>
+                    <p>Focuses on providing students with the resources, academic support, and financial pathways needed to achieve economic mobility and graduate from college.</p>
+                    <a href="https://heights.org" class="btn-action" target="_blank">Visit Heights</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: SCHOOL RESOURCES -->
+        <div id="schoolresources" class="page">
+            <section>
+                <h2>School Resources & Search Engines</h2>
+                <div class="advice-card">
+                    <h3>Private School Review</h3>
+                    <p>A comprehensive search engine designed to help families find Christian schools based on location, religious affiliation, and specific academic programs.</p>
+                    <a href="https://www.privateschoolreview.com/pennsylvania/philadelphia/christian" class="btn-action" target="_blank">Start Search</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Niche.com</h3>
+                    <p>Provides in-depth rankings, verified parent reviews, and statistics on local Christian schools to help you compare academic quality and campus culture.</p>
+                    <a href="https://www.niche.com/k12/search/best-christian-high-schools/m/philadelphia-metro-area/" class="btn-action" target="_blank">View Niche</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: HOMESCHOOLING -->
+        <div id="homeschool" class="page">
+            <section>
+                <h2>Homeschooling Excellence</h2>
+                <div class="advice-card">
+                    <h3>HSLDA</h3>
+                    <p>The Home School Legal Defense Association provides legal advocacy, state-specific legal advice, and educational resources to protect the rights of homeschooling families.</p>
+                    <a href="https://hslda.org" class="btn-action" target="_blank">Legal Defense</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Cathy Duffy</h3>
+                    <p>A leading curriculum expert providing detailed, honest reviews of thousands of Christian and secular homeschooling materials to help you build the right curriculum stack.</p>
+                    <a href="https://cathyduffyreviews.com" class="btn-action" target="_blank">Curriculum Reviews</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Easy Peasy All-in-One</h3>
+                    <p>A free, comprehensive, and Christ-centered online homeschool curriculum covering all grades from Preschool through High School.</p>
+                    <a href="https://www.easypeasyallinonehomeschool.com/" class="btn-action" target="_blank">Access Free Lessons</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: CHRISTIAN & PRIVATE SCHOOLS -->
+        <div id="private-schools" class="page">
+            <section>
+                <h2>Christian & Private Schools</h2>
+                <div class="advice-card">
+                    <h3>Phil-Mont Christian Academy</h3>
+                    <p>A Pre-K through 12th grade school providing a Christ-centered, academically excellent education aimed at developing a consistent biblical worldview in every student.</p>
+                    <a href="https://www.phil-mont.com/wp/" class="btn-action" target="_blank">Visit Website</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Cedar Grove Christian Academy</h3>
+                    <p>Located in Northeast Philadelphia, CGCA offers a nurturing, faith-filled environment for students from Pre-K to 8th grade with an emphasis on affordability and character growth.</p>
+                    <a href="https://www.cgca.org/" class="btn-action" target="_blank">Visit Website</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Delaware County Christian School</h3>
+                    <p>A PK-12 independent school that integrates high-level academics with a biblical worldview to prepare students for leadership and service.</p>
+                    <a href="https://www.dccs.org" class="btn-action" target="_blank">Visit Website</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Archdiocese Catholic Schools</h3>
+                    <p>A vast network of parochial schools throughout the Philadelphia region offering disciplined, values-based education and community support for families.</p>
+                    <a href="https://aopcatholicschools.org" class="btn-action" target="_blank">Find a School</a>
+                </div>
+                <div class="advice-card">
+                    <h3>The City School</h3>
+                    <p>A multi-campus Christian school dedicated to providing urban shalom and a gospel-centered academic experience to students within the city of Philadelphia.</p>
+                    <a href="https://cityschool.org" class="btn-action" target="_blank">Visit Website</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- NEW PAGE: TRANSPORTATION AND MATERIALS -->
+        <div id="transport-materials" class="page">
+            <section>
+                <h2>Transportation Options</h2>
+                <div class="advice-card">
+                    <h3>Philadelphia Zero Fare Program</h3>
+                    <p>Provides free SEPTA Key cards to low-income residents to help reduce the financial burden of traveling to school or work.</p>
+                    <a href="https://www.phila.gov/programs/zero-fare/" class="btn-action" target="_blank">Check Eligibility</a>
+                </div>
+                <div class="advice-card">
+                    <h3>SEPTA Key Advantage</h3>
+                    <p>A partnership program that allows schools and organizations to provide free or highly discounted transit passes to their students and members.</p>
+                    <a href="https://planning.septa.org/projects/septa-key-advantage/" class="btn-action" target="_blank">Program Info</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Indego Access</h3>
+                    <p>A specialized program offering $5/month bike-share memberships for Philadelphia residents with a PA ACCESS (EBT) card.</p>
+                    <a href="https://www.rideindego.com/passes/access/" class="btn-action" target="_blank">Indego Access</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Modivcare</h3>
+                    <p>Provides non-emergency medical transportation services for individuals covered by Medicaid, ensuring access to essential health visits.</p>
+                    <a href="https://www.modivcare.com/facilities/pennsylvania" class="btn-action" target="_blank">Visit Modivcare</a>
+                </div>
+                <div class="advice-card">
+                    <h3>CCT Connect</h3>
+                    <p>SEPTA’s paratransit service that provides door-to-door transportation for individuals with disabilities who cannot use fixed-route services.</p>
+                    <a href="https://www.septa.org/cct/" class="btn-action" target="_blank">View CCT</a>
+                </div>
+            </section>
+
+            <section>
+                <h2>Educational Materials</h2>
+                <div class="advice-card">
+                    <h3>Free Library of Philadelphia</h3>
+                    <p>Offers more than just books; provides free digital access to learning databases, in-person tutoring, and career workshops for families.</p>
+                    <a href="https://www.freelibrary.org" class="btn-action" target="_blank">Visit Library</a>
+                </div>
+                <div class="advice-card">
+                    <h3>PHLConnectED</h3>
+                    <p>A city-led initiative to connect K-12 households with free high-speed internet to bridge the digital divide for students.</p>
+                    <a href="https://www.phila.gov/programs/phlconnected/" class="btn-action" target="_blank">PHLConnectED</a>
+                </div>
+                <div class="advice-card">
+                    <h3>First Book Marketplace</h3>
+                    <p>Provides low-cost, high-quality books and educational supplies to educators and families serving kids in need.</p>
+                    <a href="https://www.fbmarketplace.org/" class="btn-action" target="_blank">First Book</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Cradles to Crayons</h3>
+                    <p>Supplies children living in homeless or low-income situations with the essential items they need to thrive—at home and at school.</p>
+                    <a href="https://www.cradlestocrayons.org/philadelphia/" class="btn-action" target="_blank">Request Help</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Khan Academy</h3>
+                    <p>A world-renowned free platform offering practice exercises and instructional videos in math, science, and more for K-12 students.</p>
+                    <a href="https://www.khanacademy.org" class="btn-action" target="_blank">Khan Academy</a>
+                </div>
+                <div class="advice-card">
+                    <h3>Project Gutenberg</h3>
+                    <p>A digital library of over 70,000 free eBooks, specializing in classic literature that is perfect for Charlotte Mason or Classical education styles.</p>
+                    <a href="https://www.gutenberg.org" class="btn-action" target="_blank">Browse eBooks</a>
+                </div>
+                <div class="advice-card">
+                    <h3>OpenStax</h3>
+                    <p>Offers free, peer-reviewed, openly licensed textbooks for high school and college students to reduce the cost of high-level education.</p>
+                    <a href="https://openstax.org" class="btn-action" target="_blank">OpenStax</a>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer>
+        <p><strong>Keystone Covenant</strong> | Training the Next Generation of Image-Bearers</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            const activePage = document.getElementById(pageId);
+            if(activePage) {
+                activePage.classList.add('active');
+            }
+            window.scrollTo(0,0);
+        }
+
+        document.getElementById('siteSearch').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') { executeSearch(); }
+        });
+
+        function runWizard(choice) {
+            const res = document.getElementById('wizard-result');
+            if(choice === 'values') {
+                res.innerHTML = "Seeking Truth? <button class='wizard-btn' onclick='showPage(\"challenges\")'>View Challenges</button>";
+            } else if(choice === 'money') {
+                res.innerHTML = "Need Aid? <button class='wizard-btn' onclick='showPage(\"scholarships\")'>View Scholarships</button>";
+            } else if(choice === 'schools') {
+                res.innerHTML = "Finding a School? <button class='wizard-btn' onclick='showPage(\"private-schools\")'>View Schools</button>";
+            }
+        }
+
+        function executeSearch() {
+            const q = document.getElementById('siteSearch').value.toLowerCase();
+            if(!q) return;
+            const cards = document.querySelectorAll('.advice-card');
+            let found = false;
+            cards.forEach(c => c.style.backgroundColor = "");
+            for (let card of cards) {
+                if(card.innerText.toLowerCase().includes(q)) {
+                    const parentPage = card.closest('.page');
+                    showPage(parentPage.id);
+                    card.style.backgroundColor = "#fff9c4";
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    found = true;
+                    break;
+                }
+            }
+            if(!found) alert("No resources found for that term.");
+        }
+    </script>
+</body>
+</html>
